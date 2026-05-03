@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "Bill": {
+      "title": "Electricity Bill",
+      "description": "Represents an analyzed Pakistani electricity bill.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "consumerName": { "type": "string" },
+        "billingMonth": { "type": "string" },
+        "totalUnits": { "type": "integer" },
+        "isProtected": { "type": "boolean" },
+        "fpa": { "type": "number" },
+        "taxes": {
+          "type": "object",
+          "properties": {
+            "salesTax": { "type": "number" },
+            "incomeTax": { "type": "number" },
+            "ptvFee": { "type": "number" },
+            "electricityDuty": { "type": "number" },
+            "others": { "type": "number" }
+          }
+        },
+        "totalAmount": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "extractedAt": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" }
+      },
+      "required": ["consumerName", "totalUnits", "totalAmount", "userId"]
+    }
+  },
+  "firestore": {
+    "bills/{billId}": {
+      "schema": "Bill",
+      "description": "Collection of analyzed electricity bills."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  --color-pak-green: #10b981;
+  --color-pak-green-dark: #059669;
+  --color-pak-green-light: #34d399;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans min-h-screen flex items-center justify-center p-4 md:p-8;
+  }
+  h1, h2, h3 {
+    @apply text-slate-100;
+  }
+}
+
+.glass {
+  @apply bg-slate-900/50 backdrop-blur-xl border border-slate-700 shadow-2xl;
+}
+
+.card-white {
+  @apply bg-slate-800/50 border border-slate-700 shadow-sm rounded-2xl p-6 backdrop-blur-md;
+}
+
+.donut-chart-mock {
+  background: conic-gradient(#10b981 0% 65%, #f59e0b 65% 85%, #ef4444 85% 100%);
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.donut-chart-mock::before {
+  content: '';
+  position: absolute;
+  inset: 25px;
+  background: #0f172a;
+  border-radius: 50%;
+}

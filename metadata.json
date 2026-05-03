@@ -1,0 +1,6 @@
+{
+  "name": "Vision-Bill Pak",
+  "description": "Smart AI-powered bill analyzer for Pakistani electricity consumers with real-time tax breakdown and savings recommendations.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["Vision AI", "Bill Analytics", "Urdu Language Support"]
+}

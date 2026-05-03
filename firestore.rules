@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidBill(data) {
+      return data.consumerName is string && data.consumerName.size() <= 200
+        && data.billingMonth is string && data.billingMonth.size() <= 50
+        && data.totalUnits is int && data.totalUnits >= 0
+        && data.totalAmount is number && data.totalAmount >= 0
+        && data.userId is string && data.userId.size() <= 128
+        && data.taxes is map
+        && data.taxes.salesTax is number
+        && data.taxes.incomeTax is number
+        && data.taxes.ptvFee is number
+        && data.taxes.electricityDuty is number
+        && data.taxes.others is number;
+    }
+
+    match /bills/{billId} {
+      // Allow any valid bill to be created
+      allow create: if isValidBill(request.resource.data);
+      
+      // Only allow reading if the document belongs to the user OR is anonymous
+      // Note: In production, you'd use Firestore Anonymous Auth instead of a string
+      allow read: if resource.data.userId == 'anonymous' 
+                  || (request.auth != null && resource.data.userId == request.auth.uid);
+      
+      // Same for delete
+      allow delete: if resource.data.userId == 'anonymous' 
+                    || (request.auth != null && resource.data.userId == request.auth.uid);
+      
+      // No updates allowed
+      allow update: if false;
+    }
+  }
+}
